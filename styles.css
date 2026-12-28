@@ -1,0 +1,89 @@
+:root {
+      --bg: #0B0B0B;
+      --surface: #151515;
+      --surface2: #1B1B1B;
+      --silver: #C2C7CD;
+      --silver2: #9EA5AE;
+      --ink: #F5F5F5;
+      --muted: #A3A3A3;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .grain {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(194,199,205,0.13), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 10%, rgba(194,199,205,0.06), transparent 60%),
+        linear-gradient(180deg, #0B0B0B 0%, #121212 100%);
+    }
+    .silver-line { height: 1px; background: linear-gradient(90deg, transparent, #C2C7CD, transparent); }
+    .silver-line-left { height: 1px; background: linear-gradient(90deg, #C2C7CD, transparent); width: 96px; }
+    .section-pad { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+    @media (min-width: 768px) { .section-pad { padding-top: 7rem; padding-bottom: 7rem; } }
+    #hakkimizda, #galeri, #hizmetler, #vip, #yorumlar, #subeler { scroll-margin-top: 96px; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #C2C7CD;
+      outline-offset: 3px;
+    }
+    @keyframes pulse-silver {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+    .wa-pulse { animation: pulse-silver 2.2s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wa-pulse { animation: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-menu.open { max-height: 460px; }
+    .service-card {
+      background: #151515;
+      border: 1px solid rgba(194,199,205,0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(194,199,205,0.45);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .btn-silver {
+      background: #E6E8EB;
+      color: #0B0B0B;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .btn-silver:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(194,199,205,0.55);
+      color: #F5F5F5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .btn-outline:hover { background: rgba(194,199,205,0.1); }
+    .nav-link { color: #A3A3A3; transition: color 0.2s ease; }
+    .nav-link:hover { color: #F5F5F5; }
+    .stat-card { border: 1px solid rgba(194,199,205,0.16); background: linear-gradient(180deg, #1a1a1a, #141414); }
+    .review-card { background: #151515; border: 1px solid rgba(255,255,255,0.07); }
+    .map-wrap iframe { filter: grayscale(100%) contrast(1.1) brightness(0.78); transition: filter 0.3s ease; }
+    .map-wrap iframe:hover { filter: grayscale(20%) contrast(1) brightness(0.92); }
+    .gallery-item { position: relative; overflow: hidden; background: #1a1a1a; }
+    .gallery-item img { transition: transform 0.5s ease, filter 0.5s ease; filter: grayscale(100%) contrast(1.05); }
+    .gallery-item:hover img { transform: scale(1.03); filter: grayscale(0%); }
+    .gallery-item .overlay { background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.0) 55%); }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #3a3f45, #1f2328);
+      color: #F5F5F5; border: 1px solid rgba(194,199,205,0.25);
+      flex-shrink: 0;
+    }
+    .meta-pill { border: 1px solid rgba(194,199,205,0.18); background: rgba(255,255,255,0.02); }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:80; align-items:center; justify-content:center; padding:24px; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(1200px, 100%); max-height:85vh; width:auto; height:auto; border-radius:8px; border:1px solid rgba(255,255,255,0.1); }
